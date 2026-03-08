@@ -1,0 +1,6 @@
+<div id="app">Cargando...</div>
+<script>
+    fetch('/api/hola')
+        .then(res => res.json())
+        .then(data => document.getElementById('app').innerText = data.texto);
+</script>

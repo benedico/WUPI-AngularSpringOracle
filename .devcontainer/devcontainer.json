@@ -1,0 +1,23 @@
+{
+    "name": "Java 11 Development",
+    "image": "mcr.microsoft.com/devcontainers/java:11",
+    "remoteUser": "root",
+    "customizations": {
+        "vscode": {
+            "extensions": [
+                "vscjava.vscode-java-pack",
+                "vmware.vscode-spring-boot",
+                "redhat.vscode-xml",
+                "eamodio.gitlens",
+                "angular.ng-template",
+            "esbenp.prettier-vscode",
+            "ms-azuretools.vscode-docker"
+            ]
+        }
+    },
+    "onCreateCommand": "apt-get update && apt-get install -y maven docker.io",
+    "postCreateCommand": "mvn -version && docker --version",
+    "mounts": [
+        "source=/var/run/docker.sock,target=/var/run/docker.sock,type=bind"
+    ]
+}
